@@ -22810,7 +22810,7 @@ OD = 'https://chat.inhotel.io';
                 position,
                 email,
                 phone,
-                assistantType;
+                assistantProfile;
 
               return gd(this, function (I) {
                 switch (I.label) {
@@ -22850,7 +22850,11 @@ OD = 'https://chat.inhotel.io';
                       (position = a.position || i.position),
                       (email = a.hotel_email || i.hotelEmail),
                       (phone = a.hotel_phone || i.hotelPhone),
-                      (assistantType = a.assistant_type || i.assistantType),
+                      // A page may still pass the earlier name, assistantType.
+                      (assistantProfile =
+                        a.assistant_profile ||
+                        i.assistantProfile ||
+                        i.assistantType),
                       (this.logger = new Uq(!!J)),
                       (this.subscriptions = [
                         yD(window, this.postMessageHandlers),
@@ -22884,7 +22888,7 @@ OD = 'https://chat.inhotel.io';
                       'Type: ',
                       typeof a.should_show_contact_form
                     );
-                    console.log('Avatar URL: ', a.assistant_type);
+                    console.log('Avatar URL: ', a.assistant_profile);
                     return (
                       (T.greeting = I.sent()),
                       (T.awayMessage = p || a.away_message),
@@ -22930,7 +22934,7 @@ OD = 'https://chat.inhotel.io';
                       )),
                       (T.hotelEmail = a.hotel_email),
                       (T.hotelPhone = a.hotel_phone),
-                      (T.assistantType = a.assistant_type),
+                      (T.assistantProfile = a.assistant_profile),
                       (O = T),
                       (x = $FvpG$$interop$default.d.stringify(O, {
                         skipEmptyString: !0,

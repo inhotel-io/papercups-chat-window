@@ -38,6 +38,9 @@ type Config = {
   shouldShowContactForm?: string;
   hotelPhone?: string;
   hotelEmail?: string;
+  assistantProfile?: string;
+  // The earlier name of assistantProfile. Pages and launchers that are already
+  // out there still send it.
   assistantType?: string;
 };
 
@@ -80,6 +83,7 @@ const sanitizeConfigPayload = (payload: any): Config => {
     'shouldShowContactForm',
     'hotelPhone',
     'hotelEmail',
+    'assistantProfile',
     'assistantType',
   ];
 
@@ -177,6 +181,7 @@ class Wrapper extends React.Component<Props, State> {
       shouldShowContactForm = false,
       hotelPhone,
       hotelEmail,
+      assistantProfile,
       assistantType,
     } = config;
 
@@ -189,7 +194,9 @@ class Wrapper extends React.Component<Props, State> {
     } else {
       shouldShowCF = false;
     }
-    const avatarURL = loadAvatarConfig(assistantType || 'default');
+    const avatarURL = loadAvatarConfig(
+      assistantProfile || assistantType || 'default'
+    );
     return (
       <ThemeProvider theme={theme}>
         <ChatWindow
